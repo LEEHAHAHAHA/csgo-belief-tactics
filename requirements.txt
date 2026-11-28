@@ -1,0 +1,16 @@
+# Pinned versions used in the data-and-code step (CPU) and expected in the GPU step.
+# torch is NOT listed on purpose: use the preinstalled torch 2.8.0 (+cu128). Never pip install torch here.
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.1
+scikit-learn==1.9.1
+PyYAML==6.0.4
+matplotlib==3.11.2
+networkx==3.6.1
+lightgbm==4.6.0        # wheel in ../wheels (no torch dependency)
+xgboost-cpu==3.0.2     # wheel in ../wheels (CPU build; avoids the 250 MB CUDA wheel)
+orjson==3.13.0         # parse_esta.py only
+awpy==1.3.1            # wheel built from the PyPI sdist, in ../wheels; install with --no-deps (map data / NavMesh only, no Go needed)
+shapely==2.2.0         # awpy import dependency
+textdistance==4.6.3    # awpy import dependency
+imageio==2.38.2        # awpy import dependency
