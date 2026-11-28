@@ -1,0 +1,51 @@
+# Configuration for the csgo-belief-tactics experiment (paths relative to the experiment directory)
+paths:
+  processed: data/processed
+  maps: data/processed/maps
+  results: results
+  checkpoints: checkpoints
+  logs: logs
+data:
+  train_stride: 2          # 1 Hz training samples (every 2nd 2-Hz frame)
+  eval_stride: 1           # 2 Hz evaluation
+  history: 4               # K frames of history for the temporal GRU
+  history_stride: 2        # 1 s between history frames
+  views: [0, 1]            # 0 = our team is T, 1 = our team is CT
+belief:
+  kernel: hmm              # hmm | neural (attachment default: neural; chosen on validation)
+  fire_radius: 2000.0
+  step_radius: 1100.0
+  sigma: 350.0
+  batch_rounds: 256
+model:
+  encoder: hgt             # hgt | gatv2 | gps | gcn | player_gat | mlp | deepsets | settransformer
+  d: 128
+  heads: 4
+  layers: 3
+  dropout: 0.1
+  temporal: true
+  use_regions: true
+  use_belief: true
+  use_util: true
+  use_equip: true
+train:
+  epochs: 6                # x max_steps_per_epoch -> validation + best checkpoint every 1000 steps (early stopping; see iteration_log.md)
+  batch_size: 1024
+  lr: 0.0005
+  weight_decay: 0.01
+  warmup_steps: 500
+  max_steps_per_epoch: 1000  # 0 = full epoch; 1000 steps x 1024 = 1.02M samples per "epoch" (fresh random subset each epoch)
+  eval_every: 0
+  bf16: true
+  aux_weight: 0.2
+kd:
+  lambda: 0.5
+  mu: 0.1
+  tau: 2.0
+criteria:                  # pre-registered acceptance criteria (design.md §c.1)
+  C1_ci_upper_lt: 0.0
+  C2_ece_lt: 0.03
+  C3_p_lt: 0.01
+  C5_p95_ms_lt: 100.0
+seeds: [0, 1, 2]
+ablation_seeds: [0, 1]
